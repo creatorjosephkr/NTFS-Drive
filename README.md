@@ -12,11 +12,11 @@ macOS에서 Windows **NTFS** 외장 디스크 및 파티션을 별도의 커널 
 
 ## 시스템 요구 사항
 
-- macOS 15.4 이상 (Apple Silicon)
+- macOS 15.4 이상 (Apple Silicon / Intel Universal)
 
 ## 설치 방법
 
-1. [Releases](https://github.com/creatorjosephkr/NTFS-Drive/releases/latest)에서 `NTFSDrive-1.0.0.dmg` 파일을 다운로드합니다.
+1. [Releases](https://github.com/creatorjosephkr/NTFS-Drive/releases/latest)에서 `NTFS-Drive-1.0.0-macOS.dmg` 파일을 다운로드합니다.
 2. DMG 파일을 열고 `NTFSDrive.app`을 `Applications` 폴더로 드래그합니다.
 3. 앱을 처음 실행할 때 미서명 앱 보안 경고가 표시되면 **시스템 설정 → 개인정보 보호 및 보안** 하단에서 **확인 없이 열기**를 누르거나, 터미널에서 아래 명령어를 실행합니다:
    ```bash

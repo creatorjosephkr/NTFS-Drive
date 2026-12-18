@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="${1:-1.0.0}"
 APP_PATH="$ROOT_DIR/build/NTFSDrive.app"
-DMG_OUT="$ROOT_DIR/build/NTFSDrive-${VERSION}.dmg"
+DMG_OUT="$ROOT_DIR/build/NTFS-Drive-${VERSION}-macOS.dmg"
 VOL_NAME="NTFS Drive ${VERSION}"
 WORK_DIR="${TMPDIR:-/tmp}/ntfsdrive_dmg_build"
 
