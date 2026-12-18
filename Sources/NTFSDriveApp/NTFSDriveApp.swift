@@ -60,6 +60,7 @@ struct MainExplorerView: View {
 
     @State private var showFullDiskAccessSheet = false
     @State private var didCheckFDAAtLaunch = false
+    @State private var showSponsorSheet = false
 
     @State private var showNewFolderSheet = false
     @State private var newFolderName = ""
@@ -81,6 +82,23 @@ struct MainExplorerView: View {
                 .navigationSplitViewColumnWidth(min: 230, ideal: 260, max: 320)
         } detail: {
             detailPane
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    showSponsorSheet = true
+                } label: {
+                    Image("spon")
+                        .resizable()
+                        .renderingMode(.template)
+                        .scaledToFit()
+                        .frame(width: 20, height: 20)
+                }
+                .help("개발자 후원하기")
+            }
+        }
+        .sheet(isPresented: $showSponsorSheet) {
+            SponsorModalView(isPresented: $showSponsorSheet)
         }
         .onAppear {
             if !didCheckFDAAtLaunch {
@@ -799,7 +817,7 @@ struct MainExplorerView: View {
             if let responder = NSApp.keyWindow?.firstResponder, responder is NSTextView {
                 return event
             }
-            if showNewFolderSheet || renamingEntry != nil || showFullDiskAccessSheet {
+            if showNewFolderSheet || renamingEntry != nil || showFullDiskAccessSheet || showSponsorSheet {
                 return event
             }
             if QuickLookController.shared.isVisible {
@@ -878,5 +896,113 @@ struct MainExplorerView: View {
             }
         }
         return true
+    }
+}
+
+struct SponsorModalView: View {
+    @Binding var isPresented: Bool
+    private let paypalURL = URL(string: "https://www.paypal.com/paypalme/tech1010?locale.x=ko_KR&country.x=KR")!
+
+    var body: some View {
+        VStack(spacing: 18) {
+            HStack(spacing: 10) {
+                Image("spon")
+                    .resizable()
+                    .renderingMode(.template)
+                    .scaledToFit()
+                    .frame(width: 26, height: 26)
+                    .foregroundStyle(.blue)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("NTFS Drive 후원하기")
+                        .font(.title3.bold())
+                    Text("앱 개발과 유지보수에 큰 힘이 됩니다. 감사합니다!")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+
+            Divider()
+
+            HStack(alignment: .top, spacing: 18) {
+                // Left: KakaoBank QR
+                VStack(spacing: 10) {
+                    Text("카카오뱅크 후원")
+                        .font(.headline)
+
+                    Image("kakaobank")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 180, height: 180)
+                        .padding(10)
+                        .background(Color.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
+                        )
+
+                    Text("모바일로 QR 코드를 스캔하세요")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(14)
+                .background(Color.secondary.opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                // Right: PayPal
+                VStack(spacing: 10) {
+                    Text("PayPal 후원")
+                        .font(.headline)
+
+                    Button {
+                        NSWorkspace.shared.open(paypalURL)
+                    } label: {
+                        Image("paypal")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 140, height: 140)
+                            .padding(30)
+                            .background(Color.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .onHover { hovering in
+                        if hovering {
+                            NSCursor.pointingHand.push()
+                        } else {
+                            NSCursor.pop()
+                        }
+                    }
+
+                    Button {
+                        NSWorkspace.shared.open(paypalURL)
+                    } label: {
+                        Label("PayPal로 후원하기", systemImage: "arrow.up.right.square")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(14)
+                .background(Color.secondary.opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+
+            HStack {
+                Spacer()
+                Button("닫기") {
+                    isPresented = false
+                }
+                .keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(22)
+        .frame(width: 560)
     }
 }

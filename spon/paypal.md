@@ -1,0 +1,1 @@
+[PayPal](https://www.paypal.com/paypalme/tech1010?locale.x=ko_KR&country.x=KR)

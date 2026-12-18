@@ -93,6 +93,8 @@ targets:
           - NTFSDriveApp.entitlements
       - path: Resources/AppIcon.icns
         buildPhase: resources
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
     info:
       path: Sources/NTFSDriveApp/Info.plist
       properties:

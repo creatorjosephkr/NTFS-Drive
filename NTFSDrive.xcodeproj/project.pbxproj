@@ -23,6 +23,7 @@
 		373AC5B3D41AB90FEBA3373B /* QuickLookController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D52879EFB428BF982B7FEF6 /* QuickLookController.swift */; };
 		43F283255502D15B68430CE4 /* misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 503421B89A93DEDC11F81D86 /* misc.c */; };
 		4E500649858B06BBC125FAD8 /* bitmap.c in Sources */ = {isa = PBXBuildFile; fileRef = 87E66FC672DE03716798CA7D /* bitmap.c */; };
+		4E749B2C761EC8A10895FBFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6361C4A3EA876D48DDEC2A07 /* Assets.xcassets */; };
 		5044267BA3D6CE588A9B1D94 /* DiskMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5765D5738A207063584347F2 /* DiskMonitor.swift */; };
 		51C71FBCC98083E675ED94F5 /* DiskArbitration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 261C9001B7E0483A32748B38 /* DiskArbitration.framework */; };
 		5E2EA28AEAAC5E908A37A3A6 /* mst.c in Sources */ = {isa = PBXBuildFile; fileRef = F13FCECC92DBDC0E4C1DEF36 /* mst.c */; };
@@ -98,6 +99,7 @@
 		5765D5738A207063584347F2 /* DiskMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskMonitor.swift; sourceTree = "<group>"; };
 		5BD8313761D3FC15FAB97110 /* libNTFSBridge.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libNTFSBridge.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E4C7D6F30D3F2D5004FE725 /* dir.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = dir.c; sourceTree = "<group>"; };
+		6361C4A3EA876D48DDEC2A07 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		763FACFECD3B2FB64CDAE823 /* xattrs.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = xattrs.c; sourceTree = "<group>"; };
 		7A568420EAD630CFA76BEC53 /* logging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = logging.c; sourceTree = "<group>"; };
 		813A4851EB07BC56BC4DB61C /* NTFSDriveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NTFSDriveApp.swift; sourceTree = "<group>"; };
@@ -253,6 +255,7 @@
 			isa = PBXGroup;
 			children = (
 				C97E76264EBE8FDF005DE4DB /* AppIcon.icns */,
+				6361C4A3EA876D48DDEC2A07 /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -366,6 +369,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D76B9B78395923AA5366349D /* AppIcon.icns in Resources */,
+				4E749B2C761EC8A10895FBFA /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
