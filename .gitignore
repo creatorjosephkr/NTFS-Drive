@@ -1,0 +1,11 @@
+# Build artifacts
+build/
+DerivedData/
+*.dmg
+*.pkg
+
+# Xcode user state
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+.DS_Store

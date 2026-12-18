@@ -1,0 +1,121 @@
+name: NTFSDrive
+options:
+  bundleIdPrefix: com.ntfsdrive
+  deploymentTarget:
+    macOS: "15.4"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "15.4"
+    SWIFT_VERSION: "5.10"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  NTFSBridge:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/NTFSBridge/NTFSBridge.c
+      - path: Vendor/ntfs-3g/libntfs-3g
+        includes:
+          - acls.c
+          - attrib.c
+          - attrlist.c
+          - bitmap.c
+          - bootsect.c
+          - cache.c
+          - collate.c
+          - compat.c
+          - compress.c
+          - debug.c
+          - device.c
+          - dir.c
+          - ea.c
+          - efs.c
+          - index.c
+          - inode.c
+          - ioctl.c
+          - lcnalloc.c
+          - logfile.c
+          - logging.c
+          - mft.c
+          - misc.c
+          - mst.c
+          - object_id.c
+          - realpath.c
+          - reparse.c
+          - runlist.c
+          - security.c
+          - unistr.c
+          - unix_io.c
+          - volume.c
+          - xattrs.c
+    settings:
+      base:
+        PRODUCT_NAME: NTFSBridge
+        GCC_PREPROCESSOR_DEFINITIONS:
+          - "$(inherited)"
+          - HAVE_CONFIG_H=1
+          - NTFS_ENABLE_DEFAULT_IO_OPS=1
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/Sources/LibNTFSConfig"
+          - "$(SRCROOT)/Sources/NTFSBridge/include"
+          - "$(SRCROOT)/Vendor/ntfs-3g/include/ntfs-3g"
+        WARNING_CFLAGS:
+          - "-Wno-deprecated-declarations"
+          - "-Wno-unused-parameter"
+          - "-Wno-address-of-packed-member"
+          - "-Wno-gnu-variable-sized-type-not-at-end"
+          - "-Wno-cpp"
+
+  NTFSFDHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources/NTFSFDHelper/main.c
+    settings:
+      base:
+        PRODUCT_NAME: ntfs-fd-helper
+        ENABLE_HARDENED_RUNTIME: NO
+
+  NTFSDriveApp:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/NTFSDriveApp
+        excludes:
+          - Info.plist
+          - NTFSDriveApp.entitlements
+      - path: Resources/AppIcon.icns
+        buildPhase: resources
+    info:
+      path: Sources/NTFSDriveApp/Info.plist
+      properties:
+        CFBundleDisplayName: NTFS Drive
+        CFBundleIconFile: AppIcon
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "15.4"
+    entitlements:
+      path: Sources/NTFSDriveApp/NTFSDriveApp.entitlements
+    dependencies:
+      - target: NTFSBridge
+      - target: NTFSFDHelper
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
+      - sdk: DiskArbitration.framework
+      - sdk: CoreFoundation.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ntfsdrive.app
+        PRODUCT_NAME: NTFSDrive
+        SWIFT_INCLUDE_PATHS:
+          - "$(SRCROOT)/Sources/NTFSBridge/include"
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/Sources/NTFSBridge/include"
+        ENABLE_HARDENED_RUNTIME: NO
